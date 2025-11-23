@@ -58,5 +58,21 @@ Steps and considerations in  the implementation:
 7. Implemented the coordinate_directed_transform function to handle directed coordinates.
    It transforms both the coordinate and the direction independently using the coordinate_transform function.
 8. Just to be sure, added a test function for directed coordinates as well.
+
+
+9. In order to make the compiled version of the code result in a smaller executable, I could have avoided using numpy,
+    as it is a large library with many dependencies.
+    Other alternatives could have been for example using only built-in lists and implementing matrix operations manually.
+
+
+10. In order to make it run faster, there are several methods we could attempt to gain some speedup,
+    but currently I decided to keep the implementation simple.
+    My first option would have been adding Numba as it work well with numpy, 
+    and its introduction would have been straightforward, though some restructuring would be needed for the best performance.
+    JAX is another option for such tasks involving matrices, but it is better for larger numerical computations,
+    so I wouldn't choose it for this task.
+    Cyton could have been an option as well.
+    It is maybe less significant, but if we can assume that the inputs are already validated,
+    we could skip the error handling parts.
    
 '''
